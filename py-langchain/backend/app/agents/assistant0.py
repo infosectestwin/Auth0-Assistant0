@@ -10,7 +10,7 @@ from datetime import date
 
 tools = [get_user_info, list_upcoming_events, shop_online, get_context_docs]
 
-llm = ChatOpenAI(model="gpt-4.1-mini")
+llm = ChatOpenAI(model="gpt-4o-mini")
 
 def get_prompt():
     today_str = date.today().strftime('%Y-%m-%d')

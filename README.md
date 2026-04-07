@@ -1,5 +1,54 @@
 # Assistant0: An AI Personal Assistant Secured with Auth0
 
+### 🚀 Hackathon Submission: Assistant0
+
+**Project Description:**
+Assistant0 is a security-first AI personal assistant that bridges the gap between intelligent automation and user privacy. Unlike traditional AI agents that require users to share their sensitive API credentials or grant excessive permissions, Assistant0 leverages **Auth0 Token Vault** and **Auth0 FGA (Fine-Grained Authorization)**. This ensures that the AI can act on the user's behalf (e.g., summarizing Gmail, managing Calendars, or making purchases) without ever seeing or storing the user's secrets. It is a "Zero Trust" personal secretary designed for the modern, digital-first professional.
+
+**Key Functionalities:**
+*   **Secure Tool Calling:** Summarize emails and manage schedules via Gmail and Google Calendar without exposing access tokens to the LLM.
+*   **Privacy-Aware RAG:** Upload and query personal documents with permissions managed by Auth0 FGA—ensuring data isolation between users.
+*   **Human-in-the-Loop Purchases:** A shopping agent that identifies products and prices but requires explicit user approval via MFA (Mobile Push) before finalizing any transaction.
+*   **Multi-Platform Support:** Available in TypeScript (LangChain, LlamaIndex, Vercel AI) and Python (LangGraph) versions.
+
+---
+
+### 👨‍⚖️ Instructions for Judges
+
+To test this project, you will need to set up a local environment as it relies on specific Auth0 configurations (Token Vault and FGA) to demonstrate its security features.
+
+**1. Prerequisites:**
+*   **Docker Desktop** (to run the PostgreSQL/pgvector database).
+*   **Node.js (v18+)** and **npm**.
+*   An **Auth0 Tenant** with the **GenAI / Token Vault** features enabled.
+
+**2. Setup Steps:**
+1.  **Clone & Install:**
+    ```bash
+    git clone [your-repo-link]
+    cd ts-langchain # Recommended version for judging
+    npm install
+    ```
+2.  **Environment Variables:**
+    Copy `.env.example` to `.env.local` and fill in your:
+    *   `OPENAI_API_KEY`
+    *   `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET`
+    *   `FGA_STORE_ID`, `FGA_CLIENT_ID`, `FGA_CLIENT_SECRET`
+3.  **Initialize Services:**
+    ```bash
+    docker-compose up -d     # Starts the database
+    npm run db:migrate       # Sets up Document tables
+    npm run fga:init         # Sets up Authorization rules
+    ```
+4.  **Launch:**
+    ```bash
+    npm run all:dev
+    ```
+5.  **Access:**
+    Visit `http://localhost:3000`, log in via Auth0, and begin interacting with the assistant.
+
+---
+
 Assistant0 an AI personal assistant that consolidates your digital life by dynamically accessing multiple tools to help you stay organized and efficient.
 
 Available Versions:
@@ -51,4 +100,4 @@ This project is open-sourced under the MIT License - see the [LICENSE](LICENSE) 
 
 ## Author
 
-This project is built by [Deepu K Sasidharan](https://github.com/deepu105) and other contributors.
+This project is built by Zhao Yan and other contributors.

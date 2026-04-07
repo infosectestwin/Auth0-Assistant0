@@ -77,4 +77,4 @@ This project is open-sourced under the MIT License - see the [LICENSE](LICENSE) 
 
 ## Author
 
-This project is built by [Deepu K Sasidharan](https://github.com/deepu105).
+This project is built by Zhao Yan.
