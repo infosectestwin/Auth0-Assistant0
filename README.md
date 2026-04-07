@@ -88,6 +88,26 @@ Auth0's [Token Vault](https://auth0.com/docs/secure/tokens/token-vault) feature 
 
 ![Tool calling with Federated API token exchange](https://images.ctfassets.net/23aumh6u8s0i/1gY1jvDgZHSfRloc4qVumu/d44bb7102c1e858e5ac64dea324478fe/tool-calling-with-federated-api-token-exchange.jpg)
 
+## Built with:
+
+Languages: TypeScript, JavaScript, Python, SQL
+Frontend: Next.js, React, Tailwind CSS
+AI/Agent Frameworks: LangGraph, LangChain, LlamaIndex, Vercel AI SDK
+Identity & Security: Auth0 (Auth for GenAI / Token Vault), Auth0 Next.js SDK, Auth0 AI SDK, Auth0 FGA (fine-grained authorization)
+Database & Storage: PostgreSQL with pgvector, Drizzle ORM
+APIs & Integrations: OpenAI API, Auth0 APIs, Gmail/Google Calendar via secure token exchange, optional SerpAPI
+Infra/Dev Tools: Docker, Node.js/npm, drizzle-kit migrations, LangGraph CLI
+
+## Bonus Blog Post
+
+Building Assistant0 was less about "can we wire tools to an LLM?" and more about "can we do it without violating user trust?" The first prototype worked quickly, but it had a problem many agent demos share: too much privilege in one place. We had API access, useful outputs, and fast responses, but we also had a growing list of secrets in app configuration. That was the turning point.
+
+We redesigned around Auth0 Token Vault so the assistant could request delegated access without ever handling raw third-party credentials. The biggest technical hurdle was changing our mental model from direct API calls to token exchange flows. It affected everything: how tools were initialized, how scopes were requested, how failures were surfaced, and how we debugged "works locally but not in tenant" edge cases. Instead of asking, "Do we have a token?" we had to ask, "Do we have the right token for this user, this tool, and this moment?"
+
+Another challenge was combining Token Vault with document permissions. We did not want secure tool calls but insecure data sharing, so we paired Token Vault with Auth0 FGA and enforced ownership/viewer relationships for uploaded documents. That gave us consistent boundaries across both external APIs and internal RAG data.
+
+Our proudest achievement is that security became part of the product behavior, not an afterthought. Gmail summaries, calendar actions, and document workflows now run through explicit, scoped authorization paths. The result is an assistant that still feels capable and helpful, but is built with zero-trust discipline from the ground up.
+
 ## Learn more
 
 - [Tool Calling in AI Agents: Empowering Intelligent Automation Securely](https://auth0.com/blog/genai-tool-calling-intro/)
