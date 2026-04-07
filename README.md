@@ -99,14 +99,32 @@ APIs & Integrations: OpenAI API, Auth0 APIs, Gmail/Google Calendar via secure to
 Infra/Dev Tools: Docker, Node.js/npm, drizzle-kit migrations, LangGraph CLI
 
 ## Bonus Blog Post
+This was my first hackathon project, and it pushed me into a space I’ve been actively exploring: AI security.
 
-Building Assistant0 was less about "can we wire tools to an LLM?" and more about "can we do it without violating user trust?" The first prototype worked quickly, but it had a problem many agent demos share: too much privilege in one place. We had API access, useful outputs, and fast responses, but we also had a growing list of secrets in app configuration. That was the turning point.
+Coming from a background as a security engineer and architect, the shift from traditional systems to AI agents raises a different class of challenges. It’s no longer just about securing infrastructure — it’s about controlling autonomous behavior.
 
-We redesigned around Auth0 Token Vault so the assistant could request delegated access without ever handling raw third-party credentials. The biggest technical hurdle was changing our mental model from direct API calls to token exchange flows. It affected everything: how tools were initialized, how scopes were requested, how failures were surfaced, and how we debugged "works locally but not in tenant" edge cases. Instead of asking, "Do we have a token?" we had to ask, "Do we have the right token for this user, this tool, and this moment?"
+Auth0’s Token Vault, designed specifically for AI agents, stood out as an interesting approach to this problem. It provided a foundation to think about identity, token management, and authorization in a more dynamic, agent-driven context.
 
-Another challenge was combining Token Vault with document permissions. We did not want secure tool calls but insecure data sharing, so we paired Token Vault with Auth0 FGA and enforced ownership/viewer relationships for uploaded documents. That gave us consistent boundaries across both external APIs and internal RAG data.
+That said, the learning curve was real.
 
-Our proudest achievement is that security became part of the product behavior, not an afterthought. Gmail summaries, calendar actions, and document workflows now run through explicit, scoped authorization paths. The result is an assistant that still feels capable and helpful, but is built with zero-trust discipline from the ground up.
+I spent a significant amount of time working through documentation across Auth0, Google Cloud, and related integrations. As someone new to this specific domain, understanding:
+
+how tokens flow across systems
+how permissions are scoped and enforced
+how to connect identity with real-world actions (like Gmail APIs)
+
+was not straightforward.
+
+There were moments where configuration details felt fragmented, and connecting all the pieces into a working system required persistence and iteration.
+
+But that process was also the most valuable part. 
+
+💡 Key takeaway:
+Securing AI systems is not just about adding controls — it requires rethinking how identity, permission, and action interact in real time.
+
+This project became less about the final output, and more about building a deeper understanding of how AI agents can be both powerful and controlled.
+
+Still early in this space, but excited to keep exploring it.
 
 ## Learn more
 
